@@ -14,23 +14,28 @@ def multiply(num1, num2):
 
 
 def division(num1, num2):
-    if num2 == 0:
-        return "Divident Value can not be divided zero"
-        
     result = num1 / num2
     return result
 
+    
 def format_number(num):
     if isinstance(num, float) and num.is_integer():
         num = int(num)
     return num
 
+def get_number(prompt: str):
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Enter the numeric value")
+
 def get_data():
-    num1 = float(input("Enter number 1:"))
-    num2 = float(input("Enter number 2:"))
-
-
+    num1 = get_number("Enter 1st number:")
+    num2 = get_number("Enter 2nd number:")
     return num1, num2
+   
+
 def main():
     while True:
         print("----------MENU------------")
@@ -41,7 +46,7 @@ def main():
         if option in ("1", "2", "3", "4"):
             num1, num2 = get_data()
         else:
-            print("Invalid opeation input")
+            print("Invalid operation input")
             continue
 
         match option:
@@ -56,7 +61,11 @@ def main():
                 result = multiply(num1, num2)
             case "4":
                 op = "/"
-                result = division(num1, num2) 
+                try:
+                    result = division(num1, num2)
+                except ZeroDivisionError:
+                    print("cannot be divided by zero")
+                    continue 
 
         num1 = format_number(num1)
         num2 = format_number(num2)
